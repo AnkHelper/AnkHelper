@@ -314,7 +314,7 @@ function Home() {
       <header className="topbar">
         <button className="brand-mark" type="button" onClick={() => { clearFilters(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} data-testid="button-brand-home">
           <span className="brand-symbol" aria-hidden="true"><Sparkles size={15} /></span>
-          <span>Kurdstore</span>
+          <span>AnkHelper</span>
         </button>
         <nav className="top-nav" aria-label="Main navigation">
           {['Latest', 'Categories', 'Kurdish picks', 'Collections'].map((item) => (
@@ -346,7 +346,7 @@ function Home() {
           <div className="reveal">
             <div className="eyebrow"><span className="eyebrow-line" /> A better place to begin</div>
             <h1>Useful things,<br /><em>beautifully found.</em></h1>
-            <p className="hero-copy">Kurdstore is a considered collection of apps made for curious people, local makers, and the everyday in-between.</p>
+            <p className="hero-copy">AnkHelper is a considered collection of apps made for curious people, local makers, and the everyday in-between.</p>
             <div className="hero-meta">
               <span><strong>48</strong> makers</span>
               <span><strong>126</strong> good ideas</span>
@@ -357,7 +357,7 @@ function Home() {
             <div className="hero-card">
               <div className="hero-card-head"><span className="hero-card-label">Featured today</span><span className="hero-orbit" /></div>
               <h2>Make room<br />for better ideas.</h2>
-              <div className="hero-card-foot"><span>Selected by Kurdstore</span><b>FRAME / 04</b></div>
+              <div className="hero-card-foot"><span>Selected by AnkHelper</span><b>FRAME / 04</b></div>
             </div>
             <div className="floating-tile one"><div className="tile-glyph" /></div>
             <div className="floating-tile two"><div className="tile-glyph" /></div>
@@ -437,7 +437,7 @@ function Home() {
       </main>
 
       <footer className="footer">
-        <span className="footer-brand">Kurdstore</span>
+        <span className="footer-brand">AnkHelper</span>
         <span>For the useful, the local, and the quietly brilliant.</span>
         <span className="footer-note"><CheckCircle2 size={13} /> Curated with a human eye</span>
       </footer>
