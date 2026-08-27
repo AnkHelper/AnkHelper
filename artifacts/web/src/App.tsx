@@ -37,6 +37,8 @@ type AppItem = {
   icon: LucideIcon;
   color: string;
   ink: string;
+  size?: string;
+  downloadLink?: string;
 };
 
 const apps: AppItem[] = [
@@ -141,6 +143,21 @@ const apps: AppItem[] = [
     color: '#b6d0d0',
     ink: '#28263d',
   },
+  {
+    id: 'video-star-kurdish',
+    name: 'Video Star Kurdish',
+    maker: 'AnkHelper',
+    category: 'Photo / Video',
+    rating: 'New',
+    installs: '—',
+    badge: 'New',
+    description: 'A Kurdish-ready video editing companion for turning photos and clips into something worth sharing.',
+    icon: Film,
+    color: '#d94138',
+    ink: '#fff8ea',
+    size: '368 MB',
+    downloadLink: 'https://www.mediafire.com/file/keacrjub8o912s9/Video+star+Kurdish.ipa/file',
+  },
 ];
 
 const categories = [
@@ -148,6 +165,7 @@ const categories = [
   { name: 'Kurdish', icon: Globe2 },
   { name: 'Productivity', icon: Layers3 },
   { name: 'Creative', icon: Sparkles },
+  { name: 'Photo / Video', icon: Film },
   { name: 'Wellbeing', icon: Heart },
   { name: 'Work', icon: BriefcaseBusiness },
   { name: 'Tools', icon: Wrench },
@@ -193,7 +211,7 @@ function AppCard({
       <p className="maker">{app.maker}</p>
       <div className="app-card-bottom">
         <span className="app-meta" data-testid={`text-rating-${app.id}`}>
-          <Star aria-hidden="true" /> {app.rating}
+           <Star aria-hidden="true" /> {app.size ?? app.rating}
           <span aria-hidden="true">·</span> {app.category}
         </span>
         <button
@@ -246,9 +264,10 @@ function AppDetail({
         </div>
         <p className="detail-copy">{app.description} Thoughtfully made for people who care about the tools they keep close.</p>
         <div className="detail-stats">
-          <div className="detail-stat"><strong>{app.rating}</strong><span>community rating</span></div>
+           <div className="detail-stat"><strong>{app.rating}</strong><span>community rating</span></div>
           <div className="detail-stat"><strong>{app.installs}</strong><span>curious people</span></div>
           <div className="detail-stat"><strong>Free</strong><span>to explore</span></div>
+           {app.size && <div className="detail-stat"><strong>{app.size}</strong><span>download size</span></div>}
         </div>
         <button className="download-btn detail-action" type="button" onClick={() => onDownload(app)} disabled={downloaded} data-testid={`button-detail-download-${app.id}`}>
           {downloaded ? <><CheckCircle2 aria-hidden="true" /> Added to your shelf</> : <><Download aria-hidden="true" /> {`Get ${app.name}`}</>}
@@ -301,6 +320,9 @@ function Home() {
   const handleDownload = (app: AppItem) => {
     setDownloaded((current) => current.includes(app.id) ? current : [...current, app.id]);
     setToast(`${app.name} is ready whenever you are.`);
+    if (app.downloadLink) {
+      window.open(app.downloadLink, '_blank', 'noopener,noreferrer');
+    }
   };
 
   const clearFilters = () => {
