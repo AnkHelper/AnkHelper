@@ -6,20 +6,14 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import {
   ArrowUpRight,
-  BookOpen,
-  BriefcaseBusiness,
   Check,
   CheckCircle2,
   Compass,
   Download,
   Film,
-  Globe2,
-  Heart,
-  Layers3,
   Search,
   Sparkles,
   Star,
-  Wrench,
   X,
   type LucideIcon,
 } from 'lucide-react';
@@ -43,107 +37,6 @@ type AppItem = {
 };
 
 const apps: AppItem[] = [
-  {
-    id: 'ronahi',
-    name: 'Ronahî',
-    maker: 'Dilan Studio',
-    category: 'Kurdish',
-    rating: '4.9',
-    installs: '12.4k',
-    badge: 'Editor pick',
-    description: 'A focused Kurdish reading room for essays, stories, and new voices from across the region.',
-    icon: Sparkles,
-    color: '#f2c94c',
-    ink: '#28263d',
-  },
-  {
-    id: 'jot',
-    name: 'Jot',
-    maker: 'Ava Labs',
-    category: 'Productivity',
-    rating: '4.8',
-    installs: '8.7k',
-    badge: 'Fresh',
-    description: 'Small notes with enough structure to get out of your way. Built for thoughts in motion.',
-    icon: BookOpen,
-    color: '#d85a4f',
-    ink: '#fff8ea',
-  },
-  {
-    id: 'berbang',
-    name: 'Berbang',
-    maker: 'Nishtiman',
-    category: 'Kurdish',
-    rating: '4.7',
-    installs: '6.1k',
-    badge: 'Local',
-    description: 'The daily Kurdish language companion: words, phrases, and a little context for every day.',
-    icon: Globe2,
-    color: '#4d816e',
-    ink: '#fff8ea',
-  },
-  {
-    id: 'frame',
-    name: 'Frame',
-    maker: 'Mirova',
-    category: 'Creative',
-    rating: '4.6',
-    installs: '4.9k',
-    description: 'A quiet workspace for collecting references and turning loose ideas into visual direction.',
-    icon: Film,
-    color: '#e7b6a2',
-    ink: '#28263d',
-  },
-  {
-    id: 'sibe',
-    name: 'Sibe',
-    maker: 'Rê Studio',
-    category: 'Wellbeing',
-    rating: '4.8',
-    installs: '3.8k',
-    badge: 'New',
-    description: 'Gentle evening rituals, short reflections, and a softer place to land at the end of the day.',
-    icon: Heart,
-    color: '#b9cdb0',
-    ink: '#28263d',
-  },
-  {
-    id: 'karga',
-    name: 'Karga',
-    maker: 'Kawa Works',
-    category: 'Work',
-    rating: '4.5',
-    installs: '3.2k',
-    description: 'Project notes, decisions, and handoffs that keep small teams moving with less noise.',
-    icon: BriefcaseBusiness,
-    color: '#7f82a8',
-    ink: '#fff8ea',
-  },
-  {
-    id: 'dastan',
-    name: 'Dastan',
-    maker: 'Mala Press',
-    category: 'Kurdish',
-    rating: '4.9',
-    installs: '2.7k',
-    badge: 'Local',
-    description: 'A living shelf of Kurdish folklore, oral histories, and stories worth carrying forward.',
-    icon: Layers3,
-    color: '#dc8d3e',
-    ink: '#fff8ea',
-  },
-  {
-    id: 'repair',
-    name: 'Repair Kit',
-    maker: 'Masa Collective',
-    category: 'Tools',
-    rating: '4.4',
-    installs: '1.8k',
-    description: 'Practical guides for fixing, making, and understanding the things you use every day.',
-    icon: Wrench,
-    color: '#b6d0d0',
-    ink: '#28263d',
-  },
   {
     id: 'video-star-kurdish',
     name: 'Video Star Kurdish',
@@ -179,14 +72,8 @@ const apps: AppItem[] = [
 
 const categories = [
   { name: 'All apps', icon: Compass },
-  { name: 'Kurdish', icon: Globe2 },
-  { name: 'Productivity', icon: Layers3 },
-  { name: 'Creative', icon: Sparkles },
   { name: 'Photo / Video', icon: Film },
   { name: 'sport/movie', icon: Film },
-  { name: 'Wellbeing', icon: Heart },
-  { name: 'Work', icon: BriefcaseBusiness },
-  { name: 'Tools', icon: Wrench },
 ];
 
 const queryClient = new QueryClient();
@@ -324,10 +211,7 @@ function Home() {
 
   const handleNav = (name: string) => {
     setActiveNav(name);
-    if (name === 'Kurdish picks') {
-      setCategory('Kurdish');
-      scrollTo('collection');
-    } else if (name === 'Categories') {
+    if (name === 'Categories') {
       scrollTo('categories');
     } else {
       setCategory('All apps');
@@ -357,7 +241,7 @@ function Home() {
           <span>AnkHelper</span>
         </button>
         <nav className="top-nav" aria-label="Main navigation">
-          {['Latest', 'Categories', 'Kurdish picks', 'Collections'].map((item) => (
+          {['Latest', 'Categories', 'Collections'].map((item) => (
             <button
               type="button"
               key={item}
@@ -388,8 +272,8 @@ function Home() {
             <h1>Useful things,<br /><em>beautifully found.</em></h1>
             <p className="hero-copy">AnkHelper is a considered collection of apps made for curious people, local makers, and the everyday in-between.</p>
             <div className="hero-meta">
-              <span><strong>48</strong> makers</span>
-              <span><strong>126</strong> good ideas</span>
+              <span><strong>{apps.length}</strong> apps</span>
+              <span><strong>{categories.length - 1}</strong> categories</span>
               <span><strong>1</strong> place to start</span>
             </div>
           </div>
@@ -422,7 +306,7 @@ function Home() {
             </div>
             <div className="category-strip" role="list" data-testid="category-list">
               {categories.map(({ name, icon: Icon }) => (
-                <button key={name} type="button" className={`category-chip ${category === name ? 'selected' : ''}`} onClick={() => { setCategory(name); setActiveNav(name === 'Kurdish' ? 'Kurdish picks' : 'Categories'); scrollTo('collection'); }} data-testid={`button-category-${name.toLowerCase().replace(' ', '-')}`}>
+                <button key={name} type="button" className={`category-chip ${category === name ? 'selected' : ''}`} onClick={() => { setCategory(name); setActiveNav('Categories'); scrollTo('collection'); }} data-testid={`button-category-${name.toLowerCase().replace(' ', '-')}`}>
                   <Icon aria-hidden="true" /> {name}
                 </button>
               ))}
@@ -458,20 +342,7 @@ function Home() {
               <p className="section-kicker">The local signal</p>
               <h2>Made near home.<br /><mark>Ready for everywhere.</mark></h2>
             </div>
-            <p>From Kurdish language tools to tiny ideas from independent makers, this is where useful meets personal. No clutter. Just a reason to click.</p>
-          </section>
-
-          <section className="collection-section" aria-labelledby="new-title">
-            <p className="section-kicker">Keep exploring</p>
-            <div className="section-heading">
-              <h2 id="new-title">More to put<br />on your shelf</h2>
-              <p>Small tools, big point of view</p>
-            </div>
-            <div className="app-grid">
-              {apps.slice(4, 8).map((app, index) => (
-                <AppCard key={`more-${app.id}`} app={app} index={index + 1} onOpen={setSelectedApp} onDownload={handleDownload} downloaded={downloaded.includes(app.id)} />
-              ))}
-            </div>
+           <p>From creative edits to sports and movie nights, AnkHelper keeps your essentials in one useful place. No clutter. Just a reason to click.</p>
           </section>
         </div>
       </main>
