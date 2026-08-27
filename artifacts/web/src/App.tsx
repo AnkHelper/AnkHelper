@@ -38,6 +38,7 @@ type AppItem = {
   color: string;
   ink: string;
   size?: string;
+  imageUrl?: string;
   downloadLink?: string;
 };
 
@@ -158,6 +159,22 @@ const apps: AppItem[] = [
     size: '368 MB',
     downloadLink: 'https://www.mediafire.com/file/keacrjub8o912s9/Video+star+Kurdish.ipa/file',
   },
+  {
+    id: 'mytv-by-ank',
+    name: 'MyTv+ By ANK',
+    maker: 'ANK',
+    category: 'sport/movie',
+    rating: 'New',
+    installs: '—',
+    badge: 'New',
+    description: 'A sports and movie destination for Kurdish viewers, gathered into one easy place to watch.',
+    icon: Film,
+    color: '#252b42',
+    ink: '#fff8ea',
+    size: '14.1',
+    imageUrl: '/mytv-by-ank.jpg',
+    downloadLink: 'https://www.mediafire.com/file/4qe47axd0tadbqy/MyTV%252B_v2.6_38717.ipa/file',
+  },
 ];
 
 const categories = [
@@ -166,6 +183,7 @@ const categories = [
   { name: 'Productivity', icon: Layers3 },
   { name: 'Creative', icon: Sparkles },
   { name: 'Photo / Video', icon: Film },
+  { name: 'sport/movie', icon: Film },
   { name: 'Wellbeing', icon: Heart },
   { name: 'Work', icon: BriefcaseBusiness },
   { name: 'Tools', icon: Wrench },
@@ -178,7 +196,7 @@ function IconBox({ app }: { app: AppItem }) {
   const style = { '--icon-bg': app.color, '--icon-ink': app.ink } as CSSProperties;
   return (
     <div className="app-icon" style={style} data-testid={`img-app-icon-${app.id}`}>
-      <Icon aria-hidden="true" />
+      {app.imageUrl ? <img src={app.imageUrl} alt={`${app.name} app icon`} /> : <Icon aria-hidden="true" />}
     </div>
   );
 }
