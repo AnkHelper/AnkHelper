@@ -41,11 +41,11 @@ const apps: AppItem[] = [
     id: 'video-star-kurdish',
     name: 'Video Star Kurdish',
     maker: 'AnkHelper',
-    category: 'Photo / Video',
-    rating: 'New',
+    category: 'Wêne / Vîdyo',
+    rating: 'Nû',
     installs: '—',
-    badge: 'New',
-    description: 'A Kurdish-ready video editing companion for turning photos and clips into something worth sharing.',
+    badge: 'Nû',
+    description: 'Hevalekî sererastkirina vîdyoyan e ji bo guherandina wêneyan û klîpan bo tiştekî ku hêjayî parvekirinê ye.',
     icon: Film,
     color: '#d94138',
     ink: '#fff8ea',
@@ -56,11 +56,11 @@ const apps: AppItem[] = [
     id: 'mytv-by-ank',
     name: 'MyTv+ By ANK',
     maker: 'ANK',
-    category: 'sport/movie',
-    rating: 'New',
+    category: 'Werzîş / Fîlm',
+    rating: 'Nû',
     installs: '—',
-    badge: 'New',
-    description: 'A sports and movie destination for Kurdish viewers, gathered into one easy place to watch.',
+    badge: 'Nû',
+    description: 'Cihek ji bo werzîş û fîlman ji bo temaşevanên Kurd, hemû di cihêkî hêsan de.',
     icon: Film,
     color: '#252b42',
     ink: '#fff8ea',
@@ -71,9 +71,9 @@ const apps: AppItem[] = [
 ];
 
 const categories = [
-  { name: 'All apps', icon: Compass },
-  { name: 'Photo / Video', icon: Film },
-  { name: 'sport/movie', icon: Film },
+  { name: 'Hemû sepan', icon: Compass },
+  { name: 'Wêne / Vîdyo', icon: Film },
+  { name: 'Werzîş / Fîlm', icon: Film },
 ];
 
 const queryClient = new QueryClient();
@@ -157,7 +157,7 @@ function AppDetail({
         aria-labelledby="detail-title"
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <button className="detail-close" type="button" onClick={onClose} aria-label="Close app details" data-testid="button-close-detail">
+         <button className="detail-close" type="button" onClick={onClose} aria-label="Agahiyên sepanê bigire" data-testid="button-close-detail">
           <X size={15} />
         </button>
         <div className="detail-head">
@@ -167,15 +167,15 @@ function AppDetail({
             <p>{app.maker} · {app.category}</p>
           </div>
         </div>
-        <p className="detail-copy">{app.description} Thoughtfully made for people who care about the tools they keep close.</p>
+         <p className="detail-copy">{app.description} Bi baldarî ji bo mirovên ku amûrên xwe yên rojane biha dibînin hatiye çêkirin.</p>
         <div className="detail-stats">
-           <div className="detail-stat"><strong>{app.rating}</strong><span>community rating</span></div>
-          <div className="detail-stat"><strong>{app.installs}</strong><span>curious people</span></div>
-          <div className="detail-stat"><strong>Free</strong><span>to explore</span></div>
-           {app.size && <div className="detail-stat"><strong>{app.size}</strong><span>download size</span></div>}
+            <div className="detail-stat"><strong>{app.rating}</strong><span>Nirxa civakê</span></div>
+           <div className="detail-stat"><strong>{app.installs}</strong><span>mirovên meraqdar</span></div>
+           <div className="detail-stat"><strong>Belaş</strong><span>ji bo keşfê</span></div>
+            {app.size && <div className="detail-stat"><strong>{app.size}</strong><span>Mezinahiya daxistinê</span></div>}
         </div>
         <button className="download-btn detail-action" type="button" onClick={() => onDownload(app)} disabled={downloaded} data-testid={`button-detail-download-${app.id}`}>
-          {downloaded ? <><CheckCircle2 aria-hidden="true" /> Added to your shelf</> : <><Download aria-hidden="true" /> {`Get ${app.name}`}</>}
+           {downloaded ? <><CheckCircle2 aria-hidden="true" /> Li refa te zêde bû</> : <><Download aria-hidden="true" /> {`${app.name} bistîne`}</>}
         </button>
       </div>
     </div>
@@ -184,8 +184,8 @@ function AppDetail({
 
 function Home() {
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('All apps');
-  const [activeNav, setActiveNav] = useState('Latest');
+  const [category, setCategory] = useState('Hemû sepan');
+  const [activeNav, setActiveNav] = useState('Nûtirîn');
   const [downloaded, setDownloaded] = useState<string[]>([]);
   const [selectedApp, setSelectedApp] = useState<AppItem | null>(null);
   const [toast, setToast] = useState('');
@@ -193,7 +193,7 @@ function Home() {
   const filteredApps = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     return apps.filter((app) => {
-      const matchesCategory = category === 'All apps' || app.category === category;
+       const matchesCategory = category === 'Hemû sepan' || app.category === category;
       const matchesQuery = !normalized || [app.name, app.maker, app.category, app.description].some((value) => value.toLowerCase().includes(normalized));
       return matchesCategory && matchesQuery;
     });
@@ -211,17 +211,17 @@ function Home() {
 
   const handleNav = (name: string) => {
     setActiveNav(name);
-    if (name === 'Categories') {
+    if (name === 'Kategorî') {
       scrollTo('categories');
     } else {
-      setCategory('All apps');
-      scrollTo(name === 'Collections' ? 'curated' : 'collection');
+      setCategory('Hemû sepan');
+      scrollTo(name === 'Koleksiyon' ? 'curated' : 'collection');
     }
   };
 
   const handleDownload = (app: AppItem) => {
     setDownloaded((current) => current.includes(app.id) ? current : [...current, app.id]);
-    setToast(`${app.name} is ready whenever you are.`);
+    setToast(`${app.name} amade ye, dema tu amade bî.`);
     if (app.downloadLink) {
       window.open(app.downloadLink, '_blank', 'noopener,noreferrer');
     }
@@ -229,8 +229,8 @@ function Home() {
 
   const clearFilters = () => {
     setQuery('');
-    setCategory('All apps');
-    setActiveNav('Latest');
+    setCategory('Hemû sepan');
+    setActiveNav('Nûtirîn');
   };
 
   return (
@@ -240,8 +240,8 @@ function Home() {
           <span className="brand-symbol" aria-hidden="true"><Sparkles size={15} /></span>
           <span>AnkHelper</span>
         </button>
-        <nav className="top-nav" aria-label="Main navigation">
-          {['Latest', 'Categories', 'Collections'].map((item) => (
+          <nav className="top-nav" aria-label="Rêveberiya sereke">
+          {['Nûtirîn', 'Kategorî', 'Koleksiyon'].map((item) => (
             <button
               type="button"
               key={item}
@@ -254,13 +254,13 @@ function Home() {
           ))}
         </nav>
         <div className="header-actions">
-          <label className="header-search">
+         <label className="header-search">
             <Search size={15} aria-hidden="true" />
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find an app" aria-label="Search apps" data-testid="input-header-search" />
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Sepanekê bibîne" aria-label="Li sepanan bigere" data-testid="input-header-search" />
           </label>
-          <button className="locale-button" type="button" onClick={() => setToast('Kurdish-first discovery, wherever you are.')} data-testid="button-locale">
+          <button className="locale-button" type="button" onClick={() => setToast('Dîtina sepanan bi pêşengiya Kurdî, li ku tu yî.')} data-testid="button-locale">
             <span className="locale-dot" aria-hidden="true" />
-            <span>EN / کوردی</span>
+            <span>Badînî</span>
           </button>
         </div>
       </header>
@@ -268,20 +268,20 @@ function Home() {
       <main>
         <section className="hero" id="top">
           <div className="reveal">
-            <div className="eyebrow"><span className="eyebrow-line" /> A better place to begin</div>
-            <h1>Useful things,<br /><em>beautifully found.</em></h1>
-            <p className="hero-copy">AnkHelper is a considered collection of apps made for curious people, local makers, and the everyday in-between.</p>
+             <div className="eyebrow"><span className="eyebrow-line" /> Cihêkî baştir ji bo destpêkirinê</div>
+             <h1>Tiştên bikêr,<br /><em>bi awayekî xweşik hatine dîtin.</em></h1>
+             <p className="hero-copy">AnkHelper komekî hilbijartî ya sepanan e, ji bo mirovên meraqdar, çêkerên herêmî û jiyana rojane.</p>
             <div className="hero-meta">
-              <span><strong>{apps.length}</strong> apps</span>
-              <span><strong>{categories.length - 1}</strong> categories</span>
-              <span><strong>1</strong> place to start</span>
+              <span><strong>{apps.length}</strong> sepan</span>
+              <span><strong>{categories.length - 1}</strong> kategorî</span>
+              <span><strong>1</strong> cih ji bo destpêkirinê</span>
             </div>
           </div>
-          <div className="hero-stage reveal delay-2" aria-label="Featured app visual">
+          <div className="hero-stage reveal delay-2" aria-label="Dîmena sepana hilbijartî">
             <div className="hero-card">
-              <div className="hero-card-head"><span className="hero-card-label">Featured today</span><span className="hero-orbit" /></div>
-              <h2>Make room<br />for better ideas.</h2>
-              <div className="hero-card-foot"><span>Selected by AnkHelper</span><b>FRAME / 04</b></div>
+              <div className="hero-card-head"><span className="hero-card-label">Îro hat hilbijartin</span><span className="hero-orbit" /></div>
+              <h2>Ji bo ramanên<br />baştir cih vekin.</h2>
+              <div className="hero-card-foot"><span>Ji aliyê AnkHelper ve hat hilbijartin</span><b>ANK / 04</b></div>
             </div>
             <div className="floating-tile one"><div className="tile-glyph" /></div>
             <div className="floating-tile two"><div className="tile-glyph" /></div>
@@ -289,20 +289,20 @@ function Home() {
           </div>
         </section>
 
-        <section className="search-zone reveal delay-3" aria-label="App search">
+         <section className="search-zone reveal delay-3" aria-label="Lêgerîna sepanan">
           <div className="search-panel">
             <Search size={21} aria-hidden="true" />
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search apps, makers, or a feeling..." aria-label="Search apps, makers, or a feeling" data-testid="input-search-apps" />
+             <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Di nav sepanan, çêkeran an hestekê de bigere..." aria-label="Di nav sepanan, çêkeran an hestekê de bigere" data-testid="input-search-apps" />
             <span className="search-hint">CTRL K</span>
           </div>
         </section>
 
         <div className="content-wrap">
-          <section className="collection-section" id="categories">
-            <p className="section-kicker">Browse by instinct</p>
+           <section className="collection-section" id="categories">
+             <p className="section-kicker">Li gorî hesta xwe bigere</p>
             <div className="section-heading">
-              <h2>What are you<br />in the mood for?</h2>
-              <p>{filteredApps.length} apps in your orbit</p>
+               <h2>Tu niha çi<br />dixwazî?</h2>
+               <p>{filteredApps.length} sepanên li ber destê te</p>
             </div>
             <div className="category-strip" role="list" data-testid="category-list">
               {categories.map(({ name, icon: Icon }) => (
@@ -314,10 +314,10 @@ function Home() {
           </section>
 
           <section className="collection-section" id="collection">
-            <p className="section-kicker">{query || category !== 'All apps' ? 'Your search' : 'The short list'}</p>
+             <p className="section-kicker">{query || category !== 'Hemû sepan' ? 'Lêgerîna te' : 'Lîsteya kurt'}</p>
             <div className="section-heading">
-              <h2>{query ? `Results for “${query}”` : category === 'All apps' ? 'Worth a closer look' : category}</h2>
-              {!query && category === 'All apps' && <p>Updated this week <ArrowUpRight size={14} /></p>}
+               <h2>{query ? `Encamên “${query}”` : category === 'Hemû sepan' ? 'Hêjayî nêrîna nêzîk e' : category}</h2>
+               {!query && category === 'Hemû sepan' && <p>Vê heftê hate nûkirin <ArrowUpRight size={14} /></p>}
             </div>
             {filteredApps.length > 0 ? (
               <div className="app-grid" data-testid="app-catalog">
@@ -329,9 +329,9 @@ function Home() {
               <div className="empty-state" data-testid="empty-search-state">
                 <div className="empty-orbit"><Search size={21} /></div>
                 <div>
-                  <h3>Nothing hiding here yet.</h3>
-                  <p>Try a different word, or take the scenic route through all of our categories.</p>
-                  <button className="clear-button" type="button" onClick={clearFilters} data-testid="button-clear-filters">Reset the view</button>
+                   <h3>Hê tiştek li vir veşartî tune ye.</h3>
+                   <p>Peyvekî din biceribîne, an jî di nav kategoriyên me de bigere.</p>
+                   <button className="clear-button" type="button" onClick={clearFilters} data-testid="button-clear-filters">Dîmenê nûve saz bike</button>
                 </div>
               </div>
             )}
@@ -339,8 +339,8 @@ function Home() {
 
           <section className="feature-band" id="curated">
             <div>
-              <p className="section-kicker">The local signal</p>
-              <h2>Made near home.<br /><mark>Ready for everywhere.</mark></h2>
+              <p className="section-kicker">Nîşana herêmî</p>
+              <h2>Li nêzî malê hat çêkirin.<br /><mark>Amade ye ji bo her derê.</mark></h2>
             </div>
            <p>From creative edits to sports and movie nights, AnkHelper keeps your essentials in one useful place. No clutter. Just a reason to click.</p>
           </section>
@@ -349,8 +349,8 @@ function Home() {
 
       <footer className="footer">
         <span className="footer-brand">AnkHelper</span>
-        <span>For the useful, the local, and the quietly brilliant.</span>
-        <span className="footer-note"><CheckCircle2 size={13} /> Curated with a human eye</span>
+        <span>Ji bo tiştên bikêr, herêmî û bi hêdî balkêş.</span>
+        <span className="footer-note"><CheckCircle2 size={13} /> Bi çavê mirovekî hat hilbijartin</span>
       </footer>
 
       {toast && <div className="toast-message" role="status" data-testid="status-download-feedback"><CheckCircle2 size={17} /> {toast}</div>}
